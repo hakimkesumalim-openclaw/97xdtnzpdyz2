@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Cari Skill — Kumpulan Skill Claude Code</title>
-<meta name="description" content="Daftar skill Claude Code siap pakai: link langsung yang bisa dikirim ke AI, atau diunduh sebagai zip.">
+<title>Skill Saya</title>
 <style>
   :root{
     --bg:#0b0d12; --card:#12151c; --card-b:#20242e; --text:#e8eaef; --muted:#8a92a3;
@@ -13,79 +12,132 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.55}
-  header{padding:48px 20px 24px;max-width:960px;margin:0 auto;text-align:center}
-  header h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;font-weight:800;letter-spacing:-0.02em}
-  header p{color:var(--muted);font-size:16px;max-width:620px;margin:0 auto 6px}
-  header .howto{display:inline-block;margin-top:18px;background:var(--card);border:1px solid var(--card-b);
-    border-radius:12px;padding:14px 18px;font-size:14px;color:var(--text);text-align:left;max-width:640px}
+  header{padding:40px 20px 16px;max-width:960px;margin:0 auto;text-align:center}
+  header h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:800;letter-spacing:-0.02em}
+  header p{color:var(--muted);font-size:15px;max-width:620px;margin:0 auto 6px}
+  header .howto{display:inline-block;margin-top:16px;background:var(--card);border:1px solid var(--card-b);
+    border-radius:12px;padding:12px 18px;font-size:13.5px;color:var(--text);text-align:left;max-width:640px}
   header .howto b{color:var(--accent)}
+
+  .tabs{max-width:960px;margin:28px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tab-btn{background:var(--card);border:1px solid var(--card-b);color:var(--muted);padding:10px 18px;
+    border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+  .tab-btn:hover{color:var(--text);border-color:var(--accent)}
+  .tab-btn.active{background:var(--accent);color:#1a0e09;border-color:var(--accent)}
+
   main{max-width:960px;margin:0 auto;padding:10px 20px 80px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:28px}
-  .card{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-  .card h3{margin:0;font-size:17px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .panel{display:none}
+  .panel.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card h3{margin:0;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .card .cmd{color:var(--accent);font-weight:700}
-  .card p{margin:0;color:var(--muted);font-size:13.5px;min-height:54px}
+  .card > p.short{margin:0;color:var(--muted);font-size:13.5px}
   .card .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#1d2330;color:var(--accent2);width:fit-content}
   .card .tag.upload{color:#ffb020;background:#2a2210}
-  .links{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
-  .links a{font-size:12.5px;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid var(--card-b);color:var(--text)}
-  .links a.raw{background:#161a23}
-  .links a.zip{background:#161a23}
+  details{margin-top:2px}
+  details summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;user-select:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--accent)}
+  details[open] summary::before{content:"▾ "}
+  details p.full{color:var(--muted);font-size:13px;margin:8px 0 0}
+  .links{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .links a{font-size:12.5px;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid var(--card-b);color:var(--text);background:#161a23}
   .links a:hover{border-color:var(--accent)}
   code.inline{background:var(--code);padding:1px 6px;border-radius:5px;font-size:12.5px}
   footer{max-width:960px;margin:0 auto;padding:20px 20px 60px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--accent)}
-  .section-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:36px 0 4px}
 </style>
 </head>
 <body>
 <header>
-  <h1>🎬 Cari Skill</h1>
-  <p>Kumpulan skill Claude Code siap pakai. Setiap skill punya link mentah yang bisa langsung dibaca AI (fetch), atau diunduh sebagai zip untuk dipasang manual.</p>
+  <h1>🗂 Skill Saya</h1>
+  <p>Kumpulan skill Claude Code pribadi. Pilih tab, klik dropdown untuk detail, lalu salin link atau unduh.</p>
   <div class="howto">
-    <b>Cara pakai:</b> kalau butuh skill ini nanti, tinggal kirim link "Raw" di bawah ke AI kamu (Claude Code, dsb) dan minta dipasang — tidak perlu cari-cari lagi. Atau klik "Zip" untuk unduh dan salin manual ke <code class="inline">~/.claude/skills/</code>.
+    <b>Cara pakai:</b> buka dropdown skill yang mau dipakai, klik kanan "Raw SKILL.md" → copy link, lalu kirim ke AI dan minta dipasang. Atau klik "Download zip" untuk salin manual ke <code class="inline">~/.claude/skills/</code>.
   </div>
 </header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="yt">YT</button>
+  <button class="tab-btn" data-tab="motion">Motion Engine</button>
+  <button class="tab-btn" data-tab="lain">Lain-lain</button>
+</div>
+
 <main>
-  <div class="section-title">YouTube Agent Skill (12 skill)</div>
-  <div class="grid" id="grid"></div>
+  <div class="panel active" id="panel-yt"><div class="grid" id="grid-yt"></div></div>
+  <div class="panel" id="panel-motion"><div class="grid" id="grid-motion"></div></div>
+  <div class="panel" id="panel-lain"><div class="grid" id="grid-lain"></div></div>
 </main>
+
 <footer>
   Sumber asli skill yt-script s/d yt-audit: <a href="https://github.com/Jakeschincariol/youtube-agent-skill" target="_blank" rel="noopener">Jakeschincariol/youtube-agent-skill</a> (MIT).
   Skill <code class="inline">yt-upload</code> dibuat khusus memakai YouTube Data API v3 resmi.
 </footer>
-<script>
-const skills = [
-  {id:"yt-script", cmd:"/yt-script", desc:"Naskah video dari satu ide — 5 pilihan hook dari 21 formula, diberi skor, lalu naskah lengkap dengan penanda ON SCREEN.", tag:"tulis"},
-  {id:"yt-package", cmd:"/yt-package", desc:"Judul dan thumbnail sebagai satu paket, dicek batas karakter, duplikasi kata, dan kesan spam.", tag:"tulis"},
-  {id:"yt-edit", cmd:"/yt-edit", desc:"Transkrip jadi daftar potongan edit: dead air, filler, dan pengulangan kalimat, lengkap timecode.", tag:"tulis"},
-  {id:"yt-chapters", cmd:"/yt-chapters", desc:"Chapter video dari transkrip, divalidasi sesuai aturan YouTube supaya benar-benar tampil.", tag:"tulis"},
-  {id:"yt-comment", cmd:"/yt-comment", desc:"Balasan komentar dalam gaya bicaramu, dikelompokkan jadi pertanyaan, koreksi, pujian, dan pancingan.", tag:"tulis"},
-  {id:"yt-plan", cmd:"/yt-plan", desc:"Jadwal upload mingguan yang pas dengan waktu luangmu: satu video utama, satu video hemat, tiga Shorts.", tag:"tulis"},
-  {id:"yt-retention", cmd:"/yt-retention", desc:"Baca data retention dari YouTube Studio, temukan titik penonton kabur, dan saran perbaikannya.", tag:"tulis"},
-  {id:"yt-shorts", cmd:"/yt-shorts", desc:"Cari momen yang bisa jadi Shorts di dalam video panjang, lengkap kalimat pembuka baru.", tag:"tulis"},
-  {id:"yt-seo", cmd:"/yt-seo", desc:"Deskripsi, tag, dan kata kunci pencarian yang benar-benar diketik penonton.", tag:"tulis"},
-  {id:"yt-viral", cmd:"/yt-viral", desc:"Cari video yang sedang bagus di niche-mu, diurutkan berdasarkan kelipatan dari median channel-nya sendiri.", tag:"tulis"},
-  {id:"yt-audit", cmd:"/yt-audit", desc:"Audit channel dari judul, thumbnail, 15 detik pertama, sampai konsistensi upload — berakhir dengan SATU perbaikan utama.", tag:"tulis"},
-  {id:"yt-upload", cmd:"/yt-upload", desc:"Upload video ke YouTube lewat API resmi: judul, deskripsi, thumbnail, privasi, dan jadwal tayang. Selalu minta persetujuan dulu.", tag:"upload"},
-];
 
-const base = location.origin + "/skills/";
-const grid = document.getElementById("grid");
-skills.forEach(s => {
-  const card = document.createElement("div");
-  card.className = "card";
-  const tagClass = s.tag === "upload" ? "tag upload" : "tag";
-  card.innerHTML = `
-    <span class="${tagClass}">${s.tag === "upload" ? "mengirim keluar" : "hanya menulis"}</span>
-    <h3><span class="cmd">${s.cmd}</span></h3>
-    <p>${s.desc}</p>
-    <div class="links">
-      <a class="raw" href="${base}${s.id}/SKILL.md" target="_blank" rel="noopener">📄 Raw SKILL.md</a>
-      <a class="zip" href="/downloads/${s.id}.zip" download>⬇ Download zip</a>
-    </div>
-  `;
-  grid.appendChild(card);
+<script>
+const data = {
+  yt: [
+    {id:"yt-script", cmd:"/yt-script", short:"Naskah video dari satu ide, dengan hook yang diberi skor.", full:"Write a YouTube video script from a raw idea - hook options off 21 formulas, scored, then the full spoken script with the retention beats marked.", tag:"tulis"},
+    {id:"yt-package", cmd:"/yt-package", short:"Judul + thumbnail sebagai satu paket, dicek batasnya.", full:"Write and lint the title and thumbnail for a YouTube video as one pairing, checking truncation, duplication and vagueness before publish.", tag:"tulis"},
+    {id:"yt-edit", cmd:"/yt-edit", short:"Transkrip jadi daftar potongan edit, lengkap timecode.", full:"Turn a raw recording's transcript into an edit decision list - dead air, filler cues and retakes, with timecodes.", tag:"tulis"},
+    {id:"yt-chapters", cmd:"/yt-chapters", short:"Chapter video dari transkrip, divalidasi aturan YouTube.", full:"Write YouTube chapters from a transcript, validated against YouTube's own rules so they actually render.", tag:"tulis"},
+    {id:"yt-comment", cmd:"/yt-comment", short:"Balas komentar dalam gaya bicaramu, dikelompokkan dulu.", full:"Draft replies to YouTube comments in the creator's voice, triaged by which ones are worth answering.", tag:"tulis"},
+    {id:"yt-plan", cmd:"/yt-plan", short:"Jadwal upload mingguan sesuai waktu luangmu.", full:"Plan a week or a month of YouTube uploads - what to post, when, and in what order, sized to the creator's actual capacity.", tag:"tulis"},
+    {id:"yt-retention", cmd:"/yt-retention", short:"Baca data retention, temukan titik penonton kabur.", full:"Read a YouTube Studio audience-retention export and find where viewers actually leave, then say what to change.", tag:"tulis"},
+    {id:"yt-shorts", cmd:"/yt-shorts", short:"Cari momen Shorts di dalam video panjang.", full:"Find the Shorts hiding inside a long video and write them, using the transcript to pick self-contained moments.", tag:"tulis"},
+    {id:"yt-seo", cmd:"/yt-seo", short:"Deskripsi, tag, dan kata kunci pencarian.", full:"Write the description, tags and search-facing text for a YouTube video, aimed at the query a real person types.", tag:"tulis"},
+    {id:"yt-viral", cmd:"/yt-viral", short:"Cari video bagus di niche-mu, ranking per channel sendiri.", full:"Find what is actually working in the user's niche on YouTube and rank it by how far each video beat its own channel, then name the formula.", tag:"tulis"},
+    {id:"yt-audit", cmd:"/yt-audit", short:"Audit channel, berakhir dengan SATU perbaikan utama.", full:"Audit a YouTube channel end to end - packaging, consistency, the first fifteen seconds, and what to fix first.", tag:"tulis"},
+    {id:"yt-upload", cmd:"/yt-upload", short:"Upload video ke YouTube lewat API resmi.", full:"Upload video ke YouTube lewat API resmi, dengan judul, deskripsi, tags, thumbnail, privasi dan jadwal tayang. Selalu minta persetujuan dulu untuk tiap video.", tag:"upload"},
+  ],
+  motion: [
+    {id:"pilih-video", cmd:"pilih-video", short:"Pengarah: pilih motion-engine atau hyperframes duluan.", full:"Pengarah untuk setiap permintaan membuat, mengedit, atau merender video (iklan, explainer, vlog, reels, launch film, chart/peta animasi, title card, caption). Baca PERTAMA sebelum memilih alat video."},
+    {id:"motion-engine", cmd:"motion-engine", short:"Video iklan/explainer MP4 dari komposisi Claude Design.", full:"Membuat video iklan/explainer MP4 (voice-over, SFX, musik) dari komposisi Claude Design memakai motion-engine / Nayaka Engine. Perintah: init, preset, speed, plan, apply, sfx, music, mix, render, check, shot, all."},
+    {id:"hyperframes", cmd:"hyperframes", short:"Bikin/edit/render video dengan HTML (HyperFrames).", full:"Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays."},
+    {id:"hyperframes-cli", cmd:"hyperframes-cli", short:"CLI HyperFrames: scaffold, render, preview, publish.", full:"The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures."},
+    {id:"hyperframes-registry", cmd:"hyperframes-registry", short:"~450 blok/komponen HyperFrames siap pakai.", full:"About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves."},
+    {id:"media-use", cmd:"media-use", short:"Ambil/bikin media apa pun untuk video HyperFrames.", full:"Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks."},
+    {id:"video-3dhy", cmd:"video-3dhy", short:"Video iklan/testimoni/UGC khusus 3DHY.", full:"Alur membuat video iklan/testimoni/UGC untuk 3DHY (kaos custom satuan/lusinan, kaos Natal) dengan motion-engine: pilih preset, suara, subtitle per kata, SFX, render, kirim."},
+  ],
+  lain: [
+    {id:"hakimdigital", cmd:"hakimdigital", short:"Skill induk jasa website Hakim (Silver/Gold/Platinum).", full:"Skill induk jasa website/landing page Hakim (hakimdigital.my.id) dengan turunan Silver, Gold, Platinum, cara membuat website contoh dari Instagram/Linktree/Canva klien, referensi desain, form order dan Pixel, hosting Cloudflare Pages/Vercel."},
+    {id:"3dhyofficialstore-com", cmd:"3dhyofficialstore-com", short:"Kompres & pasang gambar baru ke website 3DHY.", full:"Alur kompres dan pasang gambar baru ke website 3dhyofficialstore.com (banner promo, testimoni, produk/katalog, daftar harga, panduan ukuran). Gambar selalu dikonversi ke WebP."},
+  ],
+};
+
+function render(tabKey) {
+  const grid = document.getElementById("grid-" + tabKey);
+  grid.innerHTML = "";
+  data[tabKey].forEach(s => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const tagHtml = s.tag ? `<span class="tag${s.tag === "upload" ? " upload" : ""}">${s.tag === "upload" ? "mengirim keluar" : "hanya menulis"}</span>` : "";
+    card.innerHTML = `
+      ${tagHtml}
+      <h3><span class="cmd">${s.cmd}</span></h3>
+      <p class="short">${s.short}</p>
+      <details>
+        <summary>Detail</summary>
+        <p class="full">${s.full}</p>
+        <div class="links">
+          <a href="skills/${s.id}/SKILL.md" target="_blank" rel="noopener">📄 Raw SKILL.md</a>
+          <a href="downloads/${s.id}.zip" download>⬇ Download zip</a>
+        </div>
+      </details>
+    `;
+    grid.appendChild(card);
+  });
+}
+["yt","motion","lain"].forEach(render);
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
 });
 </script>
 </body>
