@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Skill — Kumpulan Skill Claude Code</title>
+<meta name="description" content="Daftar skill Claude Code siap pakai: link langsung yang bisa dikirim ke AI, atau diunduh sebagai zip.">
+<style>
+  :root{
+    --bg:#0b0d12; --card:#12151c; --card-b:#20242e; --text:#e8eaef; --muted:#8a92a3;
+    --accent:#ff6b4a; --accent2:#4ade80; --code:#0f1117;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.55}
+  header{padding:48px 20px 24px;max-width:960px;margin:0 auto;text-align:center}
+  header h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;font-weight:800;letter-spacing:-0.02em}
+  header p{color:var(--muted);font-size:16px;max-width:620px;margin:0 auto 6px}
+  header .howto{display:inline-block;margin-top:18px;background:var(--card);border:1px solid var(--card-b);
+    border-radius:12px;padding:14px 18px;font-size:14px;color:var(--text);text-align:left;max-width:640px}
+  header .howto b{color:var(--accent)}
+  main{max-width:960px;margin:0 auto;padding:10px 20px 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:28px}
+  .card{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:17px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .card .cmd{color:var(--accent);font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;min-height:54px}
+  .card .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#1d2330;color:var(--accent2);width:fit-content}
+  .card .tag.upload{color:#ffb020;background:#2a2210}
+  .links{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .links a{font-size:12.5px;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid var(--card-b);color:var(--text)}
+  .links a.raw{background:#161a23}
+  .links a.zip{background:#161a23}
+  .links a:hover{border-color:var(--accent)}
+  code.inline{background:var(--code);padding:1px 6px;border-radius:5px;font-size:12.5px}
+  footer{max-width:960px;margin:0 auto;padding:20px 20px 60px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--accent)}
+  .section-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:36px 0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Cari Skill</h1>
+  <p>Kumpulan skill Claude Code siap pakai. Setiap skill punya link mentah yang bisa langsung dibaca AI (fetch), atau diunduh sebagai zip untuk dipasang manual.</p>
+  <div class="howto">
+    <b>Cara pakai:</b> kalau butuh skill ini nanti, tinggal kirim link "Raw" di bawah ke AI kamu (Claude Code, dsb) dan minta dipasang — tidak perlu cari-cari lagi. Atau klik "Zip" untuk unduh dan salin manual ke <code class="inline">~/.claude/skills/</code>.
+  </div>
+</header>
+<main>
+  <div class="section-title">YouTube Agent Skill (12 skill)</div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Sumber asli skill yt-script s/d yt-audit: <a href="https://github.com/Jakeschincariol/youtube-agent-skill" target="_blank" rel="noopener">Jakeschincariol/youtube-agent-skill</a> (MIT).
+  Skill <code class="inline">yt-upload</code> dibuat khusus memakai YouTube Data API v3 resmi.
+</footer>
+<script>
+const skills = [
+  {id:"yt-script", cmd:"/yt-script", desc:"Naskah video dari satu ide — 5 pilihan hook dari 21 formula, diberi skor, lalu naskah lengkap dengan penanda ON SCREEN.", tag:"tulis"},
+  {id:"yt-package", cmd:"/yt-package", desc:"Judul dan thumbnail sebagai satu paket, dicek batas karakter, duplikasi kata, dan kesan spam.", tag:"tulis"},
+  {id:"yt-edit", cmd:"/yt-edit", desc:"Transkrip jadi daftar potongan edit: dead air, filler, dan pengulangan kalimat, lengkap timecode.", tag:"tulis"},
+  {id:"yt-chapters", cmd:"/yt-chapters", desc:"Chapter video dari transkrip, divalidasi sesuai aturan YouTube supaya benar-benar tampil.", tag:"tulis"},
+  {id:"yt-comment", cmd:"/yt-comment", desc:"Balasan komentar dalam gaya bicaramu, dikelompokkan jadi pertanyaan, koreksi, pujian, dan pancingan.", tag:"tulis"},
+  {id:"yt-plan", cmd:"/yt-plan", desc:"Jadwal upload mingguan yang pas dengan waktu luangmu: satu video utama, satu video hemat, tiga Shorts.", tag:"tulis"},
+  {id:"yt-retention", cmd:"/yt-retention", desc:"Baca data retention dari YouTube Studio, temukan titik penonton kabur, dan saran perbaikannya.", tag:"tulis"},
+  {id:"yt-shorts", cmd:"/yt-shorts", desc:"Cari momen yang bisa jadi Shorts di dalam video panjang, lengkap kalimat pembuka baru.", tag:"tulis"},
+  {id:"yt-seo", cmd:"/yt-seo", desc:"Deskripsi, tag, dan kata kunci pencarian yang benar-benar diketik penonton.", tag:"tulis"},
+  {id:"yt-viral", cmd:"/yt-viral", desc:"Cari video yang sedang bagus di niche-mu, diurutkan berdasarkan kelipatan dari median channel-nya sendiri.", tag:"tulis"},
+  {id:"yt-audit", cmd:"/yt-audit", desc:"Audit channel dari judul, thumbnail, 15 detik pertama, sampai konsistensi upload — berakhir dengan SATU perbaikan utama.", tag:"tulis"},
+  {id:"yt-upload", cmd:"/yt-upload", desc:"Upload video ke YouTube lewat API resmi: judul, deskripsi, thumbnail, privasi, dan jadwal tayang. Selalu minta persetujuan dulu.", tag:"upload"},
+];
+
+const base = location.origin + "/skills/";
+const grid = document.getElementById("grid");
+skills.forEach(s => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const tagClass = s.tag === "upload" ? "tag upload" : "tag";
+  card.innerHTML = `
+    <span class="${tagClass}">${s.tag === "upload" ? "mengirim keluar" : "hanya menulis"}</span>
+    <h3><span class="cmd">${s.cmd}</span></h3>
+    <p>${s.desc}</p>
+    <div class="links">
+      <a class="raw" href="${base}${s.id}/SKILL.md" target="_blank" rel="noopener">📄 Raw SKILL.md</a>
+      <a class="zip" href="/downloads/${s.id}.zip" download>⬇ Download zip</a>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
